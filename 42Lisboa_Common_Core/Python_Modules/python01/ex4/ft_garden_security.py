@@ -3,6 +3,7 @@
 class Plant:
 
     def __init__(self, name: str, height: float, age: int) -> None:
+        self._name = name
         if age < 0:
             print(f"{self._name}: Error, age can't be negative")
             print("Age update rejected")
@@ -13,7 +14,6 @@ class Plant:
             print("Height update rejected")
         else:
             self._height = height
-        self._name = name
         print(f"Plant created: {self._name}: \
 {round(self._height, 1)}cm, {self._age} days old")
 
