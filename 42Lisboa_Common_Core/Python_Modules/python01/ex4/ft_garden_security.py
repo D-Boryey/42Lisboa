@@ -7,11 +7,13 @@ class Plant:
         if age < 0:
             print(f"{self._name}: Error, age can't be negative")
             print("Age update rejected")
+            self._age = 0
         else:
             self._age = age
         if height < 0:
             print(f"{self._name}: Error, height can't be negative")
             print("Height update rejected")
+            self._height = 0.0
         else:
             self._height = height
         print(f"Plant created: {self._name}: \
