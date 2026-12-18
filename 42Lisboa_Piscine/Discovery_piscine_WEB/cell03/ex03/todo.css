@@ -1,0 +1,55 @@
+body
+{
+	margin: 0;
+	padding: 32px 16px;
+	background: #f3f5f4;
+	color: #202523;
+	font-family: Arial, sans-serif;
+}
+
+.todo-app
+{
+	width: min(100%, 560px);
+	margin: 0 auto;
+}
+
+h1
+{
+	margin: 0 0 20px;
+	font-size: 32px;
+}
+
+#new-todo
+{
+	margin-bottom: 16px;
+	padding: 10px 18px;
+	border: 0;
+	background: #176b55;
+	color: #fff;
+	font: inherit;
+	cursor: pointer;
+}
+
+#new-todo:hover
+{
+	background: #10513f;
+}
+
+.todo-item
+{
+	margin-bottom: 8px;
+	padding: 14px 16px;
+	border-left: 4px solid #176b55;
+	background: #fff;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	cursor: pointer;
+}
+
+.todo-item:focus-visible,
+#new-todo:focus-visible
+{
+	outline: 3px solid #e0a52b;
+	outline-offset: 2px;
+}

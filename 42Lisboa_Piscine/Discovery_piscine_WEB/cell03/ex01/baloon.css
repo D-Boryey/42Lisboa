@@ -1,0 +1,15 @@
+body
+{
+	display: grid;
+	min-height: 100vh;
+	margin: 0;
+	place-items: center;
+}
+
+div
+{
+	background-color: red;
+	border-radius: 50%;
+	height: 200px;
+	width: 200px;
+}

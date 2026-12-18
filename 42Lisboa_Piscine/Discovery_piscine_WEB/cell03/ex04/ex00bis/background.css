@@ -1,0 +1,17 @@
+body {
+	display: grid;
+	min-height: 100vh;
+	margin: 0;
+	place-items: center;
+	font-family: Arial, sans-serif;
+}
+
+button {
+	padding: 12px 20px;
+	border: 0;
+	border-radius: 8px;
+	background: white;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+	font: inherit;
+	cursor: pointer;
+}
