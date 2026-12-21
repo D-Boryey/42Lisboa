@@ -6,7 +6,7 @@ def garden_operations(operation_number: int) -> None:
     elif operation_number == 1:
         _ = 100 / 0
     elif operation_number == 2:
-        open("non/existent/file.txt", "r")
+        open("/non/existent/file", "r")
     elif operation_number == 3:
         _ = "abc" + 5
     else:
@@ -24,33 +24,35 @@ def test_error_types() -> None:
     try:
         garden_operations(1)
     except ZeroDivisionError as z:
-        print(f"Caught {z}: division by zero")
+        print(f"Caught ZeroDivisionError: {z}")
 
     print("Testing operation 2...")
     try:
         garden_operations(2)
     except FileNotFoundError as f:
-        print(f"Caught {f}: [Errno 2] No such file or directory:"
-              " '/non/existent/file'")
+        print(f"Caught FileNotFoundError: {f}")
 
     print("Testing operation 3...")
     try:
         garden_operations(3)
     except TypeError as t:
-        print(f"Caught {t}: can only concatenate str (not \"int\") to str")
+        print(f"Caught TypeError: {t}")
 
     print("Testing operation 4...")
     garden_operations(4)
+    print("Operation completed successfully")
+
     print("Testing multiple errors in a single try block...")
     try:
         garden_operations(0)
         garden_operations(1)
         garden_operations(2)
         garden_operations(3)
-    except (ValueError, ZeroDivisionError, FileNotFoundError, TypeError) as e:
-        print(f"Caught {type(e).__name__}: {e}")
-    print("Operation completed successfully\n")
-    print("All error types tested successfully!")
+    except (ValueError, ZeroDivisionError, FileNotFoundError,
+            TypeError) as error:
+        print(f"Caught one of the expected errors: {error}")
+
+    print("\nAll error types tested successfully!")
 
 
 if __name__ == "__main__":
