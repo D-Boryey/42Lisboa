@@ -9,28 +9,21 @@ Event = tuple[str, str]
 
 def gen_event() -> typing.Generator[Event, None, None]:
     players: list[str] = [
-        "Aria",
-        "Borin",
-        "Cyra",
-        "Dax",
-        "Elowen",
-        "Finn",
-        "Gwen",
-        "Hugo",
-        "Iris",
-        "Jax",
+        "alice",
+        "bob",
+        "charlie",
+        "dylan",
     ]
     actions: list[str] = [
-        "attack",
-        "defend",
-        "cast",
-        "drink",
-        "heal",
-        "dodge",
-        "loot",
-        "open",
-        "equip",
         "run",
+        "eat",
+        "sleep",
+        "grab",
+        "move",
+        "climb",
+        "swim",
+        "use",
+        "release",
     ]
     while True:
         yield random.choice(players), random.choice(actions)

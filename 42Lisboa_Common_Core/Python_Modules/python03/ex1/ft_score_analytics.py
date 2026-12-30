@@ -5,18 +5,17 @@ import sys
 if __name__ == "__main__":
     print("=== Player Score Analytics ===")
     scores: list[int] = []
-    total = 0
-    average = 0
     for arg in sys.argv[1:]:
         try:
-            scores = scores + [(int(arg))]
-            total = total + int(arg)
+            scores.append(int(arg))
         except ValueError:
             print(f"Invalid parameter: '{arg}'")
-    if len(scores) == 0:
+
+    if not scores:
         print("No scores provided. Usage: python3 "
               "ft_score_analytics.py <score1> <score2> ...")
     else:
+        total = sum(scores)
         players = len(scores)
         print(f"Scores processed: {scores}")
         print(f"Total players: {players}")

@@ -3,73 +3,64 @@
 import sys
 
 
-def find_max(inv: dict[str, int]) -> int:
-    max = 0
-    for value in inv.values():
-        if value > max:
-            max = value
-    return max
-
-
-def find_min(inv: dict[str, int]) -> int:
-    min = find_max(inv)
-    for value in inv.values():
-        if (value < min):
-            min = value
-    return min
-
-
-def find_item(inv: dict[str, int], quantity: int) -> str:
-    for item in inv:
-        if quantity == inv[item]:
-            return item
-    return "None"
-
-
 if __name__ == "__main__":
     print("=== Inventory System Analysis ===")
     inv: dict[str, int] = {}
+
     for arg in sys.argv[1:]:
         try:
             item, quantity_str = arg.split(':', 1)
         except ValueError:
-            print(f"Error - Invalid parameter '{arg}'")
+            print(f"Error - invalid parameter '{arg}'")
             continue
-        try:
-            quantity = int(quantity_str)
-        except ValueError as v:
-            print(f"Quantity error for '{item}': {v}")
-            continue
-        try:
-            if quantity < 0:
-                raise ValueError("Quantity can't be negative - rejected")
-        except ValueError as v:
-            print(f"{v}")
-            continue
+
         if item in inv:
             print(f"Redundant item '{item}' - discarding")
             continue
-        inv.update({item: quantity})
+
+        try:
+            quantity = int(quantity_str)
+        except ValueError:
+            print(f"Quantity error for '{item}': invalid literal for int() "
+                  f"with base 10: '{quantity_str}'")
+            continue
+
+        inv[item] = quantity
+
     print(f"Got inventory: {inv}")
     print(f"Item list: {list(inv.keys())}")
-    sum_items = len(inv)
-    sum_quantity = sum(inv.values())
-    max_quantity = find_max(inv)
-    min_quantity = find_min(inv)
-    if max_quantity < 1:
-        max_quantity = 0
-    if min_quantity < 1:
-        min_quantity = 0
-    print(f"Total quantity of the {sum_items} items: {sum_quantity}")
-    print(f"Item most abundant: {find_item(inv, max_quantity)} "
-          f"with item quantity {find_max(inv)}")
-    print(f"Item least abundant: {find_item(inv, min_quantity)} "
-          f"with item quantity {find_min(inv)}")
-    try:
+
+    total_quantity = sum(inv.values())
+    print(f"Total quantity of the {len(inv)} items: {total_quantity}")
+
+    if inv:
         for item in inv:
-            print(f"Item {item} represents "
-                  f"{round(inv[item] / sum_quantity * 100, 1)}%")
-    except ZeroDivisionError as z:
-        print(f"Can't calculate percentages when total quantity = 0: {z}")
+            if total_quantity == 0:
+                percentage = 0.0
+            else:
+                percentage = round(inv[item] / total_quantity * 100, 1)
+            print(f"Item {item} represents {percentage}%")
+
+        max_quantity = inv[list(inv.keys())[0]]
+        most_item = list(inv.keys())[0]
+        min_quantity = inv[list(inv.keys())[0]]
+        least_item = list(inv.keys())[0]
+
+        for item in inv:
+            if inv[item] > max_quantity:
+                max_quantity = inv[item]
+                most_item = item
+            if inv[item] < min_quantity:
+                min_quantity = inv[item]
+                least_item = item
+
+        print(f"Item most abundant: {most_item} "
+              f"with quantity {max_quantity}")
+        print(f"Item least abundant: {least_item} "
+              f"with quantity {min_quantity}")
+    else:
+        print("Item most abundant: None with quantity 0")
+        print("Item least abundant: None with quantity 0")
+
     inv.update({"magic_item": 1})
     print(f"Updated inventory: {inv}")

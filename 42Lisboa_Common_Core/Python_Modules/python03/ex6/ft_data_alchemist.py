@@ -7,16 +7,15 @@ if __name__ == "__main__":
     print("=== Game Data Alchemist ===\n")
 
     players: list[str] = [
-        "Rohan",
-        "mia",
-        "Toby",
-        "leo",
-        "Sofia",
-        "Max",
-        "eva",
-        "Nico",
-        "liam",
-        "Zoe",
+        "Alice",
+        "bob",
+        "Charlie",
+        "dylan",
+        "Emma",
+        "Gregory",
+        "john",
+        "kevin",
+        "Liam",
     ]
     print(f"Initial list of players: {players}\n")
 
@@ -33,11 +32,12 @@ if __name__ == "__main__":
     }
     print(f"Score dict: {players_w_val}\n")
 
-    average = round((sum(players_w_val[val] for val
-                    in players_w_val) / len(players_w_val)), 2)
-    print(f"Score average is: {average}\n")
+    average = round(sum(players_w_val.values()) / len(players_w_val), 2)
+    print(f"Score average is {average}\n")
+
     player_abv_avg: dict[str, int] = {
-        player: players_w_val[player] for player in
-        players_w_val if players_w_val[player] > average
+        player: players_w_val[player]
+        for player in players_w_val
+        if players_w_val[player] > average
     }
     print(f"High scores: {player_abv_avg}")
